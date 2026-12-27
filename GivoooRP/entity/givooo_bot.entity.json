@@ -4,7 +4,7 @@
     "description": {
       "identifier": "givooo:bot",
       "materials": {"default": "entity_alphatest"},
-      "textures": {"default": "textures/entity/steve"},
+      "textures": {"default": "textures/entity/givooo"},
       "geometry": {"default": "geometry.humanoid.custom"},
       "animations": {
         "move": "animation.humanoid.move",
