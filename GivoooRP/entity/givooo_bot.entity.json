@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "givooo:bot",
+      "materials": {"default": "entity_alphatest"},
+      "textures": {"default": "textures/entity/steve"},
+      "geometry": {"default": "geometry.humanoid.custom"},
+      "animations": {
+        "move": "animation.humanoid.move",
+        "bob": "animation.humanoid.bob",
+        "look": "animation.humanoid.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          {"move": "query.modified_move_speed"},
+          "bob",
+          "look"
+        ]
+      },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {"base_color": "#00FFFF", "overlay_color": "#000000"}
+    }
+  }
+}
