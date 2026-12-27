@@ -1,0 +1,29 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack addon
+        run: |
+          pip install -q pillow
+          python3 - << 'PY'
+          from PIL import Image
+          import glob, os
+          os.makedirs("GivoooRP/textures/entity", exist_ok=True)
+          files = glob.glob("GivoooRP/Minutesword*")
+          print(files)
+          im = Image.open(files[0]).convert("RGBA")
+          if im.size != (64, 64):
+              im = im.resize((64, 64), Image.NEAREST)
+          im.save("GivoooRP/textures/entity/givooo.png")
+          PY
+          rm -f GivoooRP/Minutesword*
+          cd GivoooBP && zip -r ../GivoooBP.mcpack . && cd ..
+          cd GivoooRP && zip -r ../GivoooRP.mcpack . && cd ..
+          zip GivoooPvPBot.mcaddon GivoooBP.mcpack GivoooRP.mcpack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GivoooPvPBot
+          path: GivoooPvPBot.mcaddon
